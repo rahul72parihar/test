@@ -31,17 +31,30 @@
 </head>
 <body>
   <h1>Dummy Page</h1>
-  <button onclick="openChrome()">Continue in Browser</button>
+  <button onclick="openNextPage()">Continue</button>
 
   <script>
-    function openChrome() {
-      const url = window.location.href;
-      const intentUrl =
-        "intent://" +
-        url.replace(/^https?:\/\//, "") +
-        "#Intent;scheme=https;package=com.android.chrome;end";
+    function openNextPage() {
+      const nextPage = "https://example.com/next-page";
 
-      window.location.href = intentUrl;
+      const ua = navigator.userAgent || navigator.vendor || window.opera;
+
+      const isInstagram = /Instagram/i.test(ua);
+
+      if (isInstagram) {
+        // Instagram Browser
+        const intentUrl =
+          "intent://" +
+          nextPage.replace(/^https?:\/\//, "") +
+          "#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=" +
+          encodeURIComponent(nextPage) +
+          ";end";
+
+        window.location.href = intentUrl;
+      } else {
+        // Normal Browser
+        window.location.href = nextPage;
+      }
     }
   </script>
 </body>
